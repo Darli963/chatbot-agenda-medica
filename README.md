@@ -1,44 +1,68 @@
 # 🤖 Chatbot Agenda Médica
 
-Este proyecto implementa un **chatbot para WhatsApp** utilizando **Twilio** y una base de datos **Firebase Firestore**.  
-El bot permite crear y listar citas médicas de forma sencilla, enviando mensajes desde WhatsApp.  
+Chatbot de WhatsApp para agendar citas médicas usando **Node.js**, **Express**, **Twilio (webhooks)** y **Firebase Firestore**.
 
 Forma parte del curso **Sistemas de Gestión de Base de Datos (SGBD)** y cumple los requerimientos del docente.
 
----
+## Características
+- Flujo guiado: Fecha → Hora → Nombre → Motivo, con `atrás` y `cancelar`.
+- Comando directo: `cita Nombre | Fecha(YYYY-MM-DD) | Hora | Motivo`.
+- Bloqueo automático de horas reservadas por fecha.
+- Menú claro y comandos rápidos.
 
-## 🏥 Funcionalidades principales
+## Requisitos
+- Node.js 18+
+- Firebase (Firestore) y credenciales de Admin en `src/config/serviceAccountKey.json`.
+- Cuenta de Twilio con WhatsApp (Sandbox o número) para pruebas desde WhatsApp.
 
-1. **Programación de horarios de atención**
-2. **Creación de citas** por nombre, fecha y motivo
-3. **Notificación automática al cliente** cuando la cita se crea
-4. **Listado de citas confirmadas** desde WhatsApp
-5. (Opcional) Integración futura con IA para respuestas más naturales
+## Instalación
+1. Instala dependencias:
+   ```bash
+   npm install
+   ```
+2. Configura `.env` (opcional):
+   ```env
+   PORT=3000
+   RANGO_DIAS=30
+   BOT_TODAY=2025-11-03
+   ```
+3. Ejecuta en desarrollo:
+   ```bash
+   npm run dev
+   ```
+4. (Opcional) Credenciales de Twilio para envío saliente:
+   ```env
+   TWILIO_ACCOUNT_SID=ACxxxxxxxxxxxxxxxxxxxx
+   TWILIO_AUTH_TOKEN=xxxxxxxxxxxxxxxxxxxx
+   TWILIO_PHONE_NUMBER=whatsapp:+14155238886
+   ```
 
----
+## Pruebas rápidas (local)
+```bash
+# Menú
+curl -X POST http://localhost:3000/whatsapp -d 'Body=menu' -d 'From=whatsapp:+51999999999'
+# Reservar
+curl -X POST http://localhost:3000/whatsapp -d 'Body=reservar' -d 'From=whatsapp:+51999999999'
+# Cita directa
+curl -X POST http://localhost:3000/whatsapp -d 'Body=cita Juan | 2025-11-05 | 08:00 | Consulta' -d 'From=whatsapp:+51999999999'
+```
 
-## ⚙️ Tecnologías utilizadas
+## Twilio WhatsApp (webhook)
+- Expón `localhost` con `ngrok` y usa la URL: `https://<tu-subdominio>.ngrok-free.dev/whatsapp` (POST).
+- Configura en Twilio:
+  - Número directo: “A Message Comes In”.
+  - Messaging Service: “Inbound Settings → Request URL”.
+  - Sandbox: “When a message comes in” (envía `join XXXXX` antes).
 
-- **Node.js** – Servidor backend
-- **Express** – Framework web
-- **Twilio API** – Comunicación con WhatsApp
-- **Firebase Firestore** – Base de datos en la nube
-- **Ngrok** – Exposición del servidor local a Internet
-- **dotenv** – Manejo de variables de entorno
+## Documentación adicional
+- `docs/Arquitectura.md`
+- `docs/Instalacion.md`
+- `docs/Twilio-WhatsApp.md`
+- `docs/API-Comandos.md`
 
----
+## Scripts
+- `npm run dev`: desarrollo con nodemon.
+- `npm start`: ejecuta el servidor.
 
-## 🚀 Instalación y configuración
-
-npm install
-
-##Agrega tus credenciales de Twilio:
-
-TWILIO_ACCOUNT_SID=ACxxxxxxxxxxxxxxxxxxxx
-TWILIO_AUTH_TOKEN=xxxxxxxxxxxxxxxxxxxx
-TWILIO_PHONE_NUMBER=whatsapp:+14155238886
-
-node src/index.js
-ngrok http 3000
-Copia la URL pública generada por ngrok, por ejemplo:
-https://caroyln-muskiest-dispersedly.ngrok-free.app
+## Autor
+Darli Manuel Medina Sixce
