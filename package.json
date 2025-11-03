@@ -1,0 +1,34 @@
+{
+  "name": "chatbot-agenda-medica",
+  "version": "1.0.0",
+  "description": "Chatbot inteligente para la gestión automatizada de citas médicas, integrado con Firebase Firestore y Twilio WhatsApp API.",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "echo \"Aún no hay pruebas configuradas\" && exit 0"
+  },
+  "keywords": [
+    "chatbot",
+    "agenda",
+    "medicina",
+    "firebase",
+    "twilio",
+    "nodejs",
+    "express",
+    "automatizacion"
+  ],
+  "author": "Darli Manuel Medina Sixce",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "firebase-admin": "^13.5.0",
+    "twilio": "^5.10.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}
+
