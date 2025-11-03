@@ -1,0 +1,25 @@
+# Dependencias
+node_modules/
+
+# Archivos de entorno (no compartir credenciales)
+.env
+
+# Archivos de configuración privada (Firebase, etc.)
+src/config/serviceAccountKey.json
+
+# Archivos de logs y caché
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Archivos del sistema
+.DS_Store
+
+# Archivos temporales de ngrok
+.ngrok2/
+ngrok.yml
+
+# Salidas o builds (si luego agregas frontend)
+dist/
+build/
